@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><link rel="manifest" href="/manifest.json"><meta name="theme-color" id="theme-color-meta" content="#030303"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Receipt"><link rel="apple-touch-icon" href="/icon.svg"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="mask-icon" href="/icon.svg" color="#f4f4f5"><meta name="msapplication-TileColor" content="#030303"><title>SYS.RECEIPT — Reminders</title><style>@font-face{font-family:Space Mono;src:url(/fonts/SpaceMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Space Mono;src:url(/fonts/SpaceMono-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}#splash{position:fixed;inset:0;background:#030303;display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .3s ease}#splash-text{font-family:Space Mono,Courier New,Courier,monospace;font-size:1.2rem;letter-spacing:.2em;color:#f4f4f5}#splash.hidden{opacity:0;pointer-events:none}#app{opacity:0;transition:opacity .3s ease}#page-content{transition:opacity .15s}:root{--bg: #030303;--fg: #f4f4f5;--border: #27272a;--muted: #71717a}body.light{--bg: #f8fafc;--fg: #020617;--border: #e4e4e7;--muted: #52525b}html{overscroll-behavior:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Space Mono,Courier New,Courier,monospace;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}body.scrollable{align-items:flex-start;overflow-y:auto;overflow-x:hidden;padding-top:max(2rem,env(safe-area-inset-top));padding-bottom:max(2rem,env(safe-area-inset-bottom))}.grid-bg{position:fixed;inset:0;background-size:32px 32px;background-image:linear-gradient(to right,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.1) 1px,transparent 1px);z-index:-1;background-color:#020617;animation:gridMove 2.4s linear infinite}body.light .grid-bg{background-image:linear-gradient(to right,rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.08) 1px,transparent 1px);background-color:#f8fafc}@keyframes gridMove{0%{background-position:0 0,0 0}to{background-position:32px 32px,32px 32px}}.container{width:100%;max-width:480px;padding:0 20px}@media(min-width:640px){.container{padding:0}}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:2rem;flex-wrap:wrap;gap:.5rem}.header>div{margin-left:auto}.toggle-btn{background:transparent;border:1px solid var(--border);color:var(--fg);padding:.3rem .6rem;font-size:.7rem;font-family:inherit;cursor:pointer;display:inline-block}button{font-family:inherit}.submit-btn{background:var(--fg);color:var(--bg);border:none;padding:.7rem 1.2rem;font-family:inherit;cursor:pointer;margin:0}.status{display:flex;align-items:center;gap:6px;font-size:.8rem}.status-dot{width:6px;height:6px;background:var(--fg);border-radius:50%;animation:pulse 1.6s infinite}@keyframes pulse{0%,to{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}textarea{width:100%;background:#ffffff0d;border:1px solid var(--border);color:var(--fg);padding:1rem;font-family:inherit;resize:none;outline:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);caret-color:var(--fg)}body.light textarea{background:#fff9}textarea:focus{border-color:var(--fg)}.meta-bar{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.8rem}.list-items{display:flex;flex-direction:column;gap:.5rem}.list-input{width:100%;background:#ffffff0d;border:1px solid var(--border);color:var(--fg);padding:.7rem 1rem;font-family:inherit;font-size:.9rem;outline:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);caret-color:var(--fg)}body.light .list-input{background:#fff9}.list-input:focus{border-color:var(--fg)}.list-footer{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;font-size:.8rem;color:var(--muted)}.section-label{font-size:.75rem;color:var(--muted);margin-bottom:.75rem;letter-spacing:.05em}.form-block{border:1px solid var(--border);padding:1.25rem;background:#ffffff08;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}body.light .form-block{background:#fff9}textarea.reminder-textarea{padding:.75rem 1rem;font-size:.85rem}.char-row{font-size:.75rem;color:var(--muted);text-align:right;margin-top:.3rem;margin-bottom:.75rem}.field-row{display:flex;gap:.75rem;margin-bottom:.75rem}.field-group{display:flex;flex-direction:column;gap:.3rem;flex:1}.field-group.full{flex:1 1 100%}.field-group label{font-size:.65rem;color:var(--muted);letter-spacing:.08em}input[type=date],input[type=time],select{background:#ffffff0d;border:1px solid var(--border);color:var(--fg);padding:.5rem .75rem;font-family:inherit;font-size:.8rem;outline:none;width:100%;appearance:none;-webkit-appearance:none;caret-color:var(--fg);color-scheme:dark}body.light input[type=date],body.light input[type=time],body.light select{background:#fff9;color-scheme:light}input[type=date]:focus,input[type=time]:focus,select:focus{border-color:var(--fg)}#form-status{font-size:.75rem;color:var(--muted)}#reminders-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}.reminder-card{border:1px solid var(--border);padding:1rem;background:#ffffff08}body.light .reminder-card{background:#fff9}.reminder-msg{font-size:.85rem;word-break:break-word;margin-bottom:.4rem}.reminder-meta{font-size:.7rem;color:var(--muted)}.reminder-footer{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}.delete-btn{background:transparent;color:var(--muted);border:1px solid var(--border);padding:.2rem .5rem;font-size:.65rem;cursor:pointer;font-family:inherit}.delete-btn:hover{color:var(--fg);border-color:var(--fg)}.empty-msg{font-size:.8rem;color:var(--muted);padding:1rem 0}.info-block{border:1px solid var(--border);padding:1.5rem;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:#ffffff08}body.light .info-block{background:#fff9}.info-block .line{margin:0;font-size:.8rem;line-height:1.6;color:var(--fg)}.info-block .blank{line-height:.8}.cursor{display:inline-block;width:8px;height:.8em;background:var(--fg);vertical-align:middle;animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}:focus-visible{outline:1px solid var(--fg);outline-offset:2px}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}::selection{background:var(--fg);color:var(--bg)}
+</style></head> <body> <!-- Splash: covers viewport on first load, JS fades it out --> <div id="splash"> <div id="splash-text">SYS.RECEIPT</div> </div> <!-- App shell: starts invisible, JS fades it in after splash --> <div id="app"> <div class="grid-bg"></div> <div class="container"> <div class="header"> <h1 id="page-h1">Sys.Receipt // REMINDERS <span id="device-title" style="font-size:0.55em;opacity:0.45;font-weight:400;"></span></h1> <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"> <div class="status"><span class="status-dot"></span>ONLINE</div> <a href="/" class="toggle-btn nav-link" style="text-decoration:none;">MSG</a> <a href="/list" class="toggle-btn nav-link" style="text-decoration:none;">LIST</a> <a href="/reminders" class="toggle-btn nav-link" style="text-decoration:none;">REMIND</a> <a href="/about" class="toggle-btn nav-link" style="text-decoration:none;">INFO</a> <a href="/settings" class="toggle-btn nav-link" style="text-decoration:none;">SETTINGS</a> <button class="toggle-btn" id="theme-toggle">LIGHT</button> </div> </div> <main id="page-content">  <div class="section-label">&gt; SCHEDULE_REMINDER</div> <form id="reminder-form" class="form-block"> <textarea id="msg-input" name="message" maxlength="200" rows="4" class="reminder-textarea" placeholder="Reminder message..." required></textarea> <div class="char-row"><span id="char-counter">200 / 200</span></div> <div class="field-row"> <div class="field-group"> <label for="date-input">DATE</label> <input type="date" id="date-input" required> </div> <div class="field-group"> <label for="time-input">TIME (IST)</label> <input type="time" id="time-input" required> </div> </div> <div class="field-row"> <div class="field-group full"> <label for="offset-select">REMIND</label> <select id="offset-select" name="offset"> <option value="0">At the time</option> <option value="-300">5 min before</option> <option value="-900">15 min before</option> </select> </div> </div> <div class="meta-bar"> <span id="form-status"></span> <button type="submit" id="submit-btn" class="submit-btn">Schedule</button> </div> </form> <div class="section-label" style="margin-top:2rem;">&gt; SCHEDULED</div> <div id="reminders-list"> <div id="empty-state" class="empty-msg" style="display:none;">No reminders yet.</div> </div>  </main> </div> </div> <script>
+      // ═══════════════════════════════════════════════════
+      // GLOBAL STATE (persists across SPA navigations)
+      // ═══════════════════════════════════════════════════
+      var espEpoch   = 0;
+      var deviceName = '';
+
+      var PAGE_TITLES = {
+        '/':          'Sys.Receipt',
+        '/list':      'Sys.Receipt // LIST',
+        '/reminders': 'Sys.Receipt // REMINDERS',
+        '/about':     'Sys.Receipt // INFO',
+        '/settings':  'Sys.Receipt // SETTINGS',
+      };
+
+      // ═══════════════════════════════════════════════════
+      // BOOT — runs once on initial page load
+      // ═══════════════════════════════════════════════════
+      // Splash dismissed when init is done AND ≥200ms have elapsed.
+      // No arbitrary long delay; on fast loads ≤200ms min prevents flicker.
+      var _splashInitDone    = false;
+      var _splashMinTimeDone = false;
+
+      function tryDismissSplash() {
+        if (!_splashInitDone || !_splashMinTimeDone) return;
+        document.getElementById('splash').classList.add('hidden');
+        document.getElementById('app').style.opacity = '1';
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initTheme();
+
+        fetchConfig();
+        updateBodyScroll(location.pathname);
+        updateNav(location.pathname);
+        initPage(location.pathname);
+
+        _splashInitDone = true;
+        tryDismissSplash();
+
+        setTimeout(function () { _splashMinTimeDone = true; tryDismissSplash(); }, 200);
+      });
+
+      // ═══════════════════════════════════════════════════
+      // THEME SYSTEM
+      // ═══════════════════════════════════════════════════
+      var _themeBtn;
+      var _prefersDark;
+
+      function initTheme() {
+        _themeBtn    = document.getElementById('theme-toggle');
+        _prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+        var stored  = localStorage.getItem('theme');
+        var isLight = stored ? stored === 'light' : !_prefersDark.matches;
+        applyTheme(isLight);
+
+        _prefersDark.addEventListener('change', function (e) {
+          if (!localStorage.getItem('theme')) applyTheme(!e.matches);
+        });
+
+        _themeBtn.addEventListener('click', function () {
+          var nowLight = !document.body.classList.contains('light');
+          localStorage.setItem('theme', nowLight ? 'light' : 'dark');
+          applyTheme(nowLight);
+        });
+      }
+
+      function applyTheme(isLight) {
+        document.body.classList.toggle('light', isLight);
+        if (_themeBtn) _themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.content = isLight ? '#f8fafc' : '#030303';
+      }
+
+      // ═══════════════════════════════════════════════════
+      // CONFIG — fetched once, cached globally
+      // ═══════════════════════════════════════════════════
+      function fetchConfig() {
+        fetch('/api/config')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            deviceName = d.deviceName || '';
+            if (d.currentEpoch > 1000000000) espEpoch = d.currentEpoch;
+            updateDeviceTitle();
+          })
+          .catch(function () {});
+      }
+
+      function updateDeviceTitle() {
+        var el = document.getElementById('device-title');
+        if (el && deviceName) el.textContent = '/ ' + deviceName;
+      }
+
+      // ═══════════════════════════════════════════════════
+      // SPA NAVIGATION
+      // ═══════════════════════════════════════════════════
+      // _navId guard: rapid taps only apply the most recent navigation.
+      var _navId = 0;
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || !href.startsWith('/')) return;
+        if (href.startsWith('/api')) return;
+        if (href.includes('#')) return;
+        if (href === location.pathname) return;
+        e.preventDefault();
+        navigateTo(href, true);
+      });
+
+      window.addEventListener('popstate', function () {
+        navigateTo(location.pathname, false);
+      });
+
+      function navigateTo(href, push) {
+        var thisNav = ++_navId;
+        var content = document.getElementById('page-content');
+
+        // Dim to 0.3 — not 0 — so user sees page is loading on slow WiFi
+        content.style.transition = 'opacity 150ms';
+        content.style.opacity    = '0.3';
+
+        var fadePromise  = new Promise(function (resolve) { setTimeout(resolve, 150); });
+        var fetchPromise = fetch(href).then(function (r) { return r.text(); });
+
+        Promise.all([fadePromise, fetchPromise])
+          .then(function (results) {
+            if (thisNav !== _navId) return; // stale — newer nav in flight
+
+            var doc        = new DOMParser().parseFromString(results[1], 'text/html');
+            var newContent = doc.getElementById('page-content');
+            if (newContent) content.innerHTML = newContent.innerHTML;
+
+            if (push) history.pushState({}, '', href);
+            document.title = doc.title;
+
+            updateNav(href);
+            updateBodyScroll(href);
+            updatePageTitle(href);
+            initPage(href);
+
+            content.style.opacity = '1';
+          })
+          .catch(function () {
+            if (thisNav !== _navId) return;
+            window.location.href = href; // graceful fallback
+          });
+      }
+
+      function updateNav(path) {
+        document.querySelectorAll('a.nav-link').forEach(function (link) {
+          var isActive = link.getAttribute('href') === path;
+          link.style.opacity       = isActive ? '0.4' : '';
+          link.style.pointerEvents = isActive ? 'none' : '';
+        });
+      }
+
+      function updateBodyScroll(path) {
+        var scrollable = (path === '/list' || path === '/reminders');
+        document.body.classList.toggle('scrollable', scrollable);
+        if (!scrollable) window.scrollTo(0, 0);
+      }
+
+      function updatePageTitle(path) {
+        var h1 = document.getElementById('page-h1');
+        if (!h1) return;
+        var subtitle = PAGE_TITLES[path] || 'Sys.Receipt';
+        h1.innerHTML = subtitle +
+          ' <span id="device-title" style="font-size:0.55em;opacity:0.45;font-weight:400;"></span>';
+        updateDeviceTitle();
+      }
+
+      // ═══════════════════════════════════════════════════
+      // PAGE DISPATCHER
+      // ═══════════════════════════════════════════════════
+      function initPage(path) {
+        if (path === '/' || path === '')  initIndex();
+        else if (path === '/list')        initList();
+        else if (path === '/reminders')   initReminders();
+        // about: no dynamic init needed
+      }
+
+      // ═══════════════════════════════════════════════════
+      // INDEX PAGE
+      // ═══════════════════════════════════════════════════
+      function initIndex() {
+        var form    = document.getElementById('receipt-form');
+        var input   = document.getElementById('msg-input');
+        var counter = document.getElementById('char-counter');
+        var btn     = document.getElementById('submit-btn');
+        if (!form) return;
+
+        input.addEventListener('input', function () {
+          counter.textContent = (200 - input.value.length) + ' / 200';
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          btn.textContent   = 'SENDING...';
+          btn.style.opacity = '0.5';
+
+          fetch('/api/submit', { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Server error');
+              form.reset();
+              counter.textContent = '200 / 200';
+            })
+            .catch(function () {})
+            .finally(function () {
+              btn.textContent   = 'Transmit';
+              btn.style.opacity = '1';
+            });
+        });
+      }
+
+      // ═══════════════════════════════════════════════════
+      // LIST PAGE
+      // ═══════════════════════════════════════════════════
+      function initList() {
+        var MAX       = 12;
+        var listItems = document.getElementById('list-items');
+        var addBtn    = document.getElementById('add-btn');
+        var countEl   = document.getElementById('item-count');
+        var submitBtn = document.getElementById('submit-btn');
+        if (!listItems) return;
+
+        function updateCount() {
+          var n = listItems.querySelectorAll('.list-input').length;
+          countEl.textContent  = n + ' / ' + MAX;
+          addBtn.disabled      = n >= MAX;
+          addBtn.style.opacity = n >= MAX ? '0.4' : '1';
+        }
+
+        function addItem() {
+          var input         = document.createElement('input');
+          input.type        = 'text';
+          input.maxLength   = 32;
+          input.placeholder = 'item text...';
+          input.className   = 'list-input';
+          listItems.appendChild(input);
+          input.focus();
+          updateCount();
+        }
+
+        addItem();
+
+        addBtn.addEventListener('click', function () {
+          if (listItems.querySelectorAll('.list-input').length < MAX) addItem();
+        });
+
+        submitBtn.addEventListener('click', function () {
+          var inputs  = Array.from(listItems.querySelectorAll('.list-input'));
+          var lines   = inputs.map(function (i) { return i.value.trim(); }).filter(Boolean);
+          if (lines.length === 0) return;
+
+          var message = lines.map(function (v) { return '[ ] ' + v; }).join('\n');
+          submitBtn.textContent   = 'SENDING...';
+          submitBtn.style.opacity = '0.5';
+
+          var body = new URLSearchParams();
+          body.append('message', message);
+
+          fetch('/api/submit', { method: 'POST', body: body })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Server error');
+              while (listItems.firstChild) listItems.removeChild(listItems.firstChild);
+              addItem();
+              updateCount();
+            })
+            .catch(function () {})
+            .finally(function () {
+              submitBtn.textContent   = 'Transmit';
+              submitBtn.style.opacity = '1';
+            });
+        });
+      }
+
+      // ═══════════════════════════════════════════════════
+      // REMINDERS PAGE
+      // ═══════════════════════════════════════════════════
+      function initReminders() {
+        var IST_OFFSET = 19800; // UTC+5:30 in seconds
+        var reminders  = [];
+
+        var form        = document.getElementById('reminder-form');
+        var msgInput    = document.getElementById('msg-input');
+        var charCounter = document.getElementById('char-counter');
+        var dateInput   = document.getElementById('date-input');
+        var timeInput   = document.getElementById('time-input');
+        var offsetSel   = document.getElementById('offset-select');
+        var submitBtn   = document.getElementById('submit-btn');
+        var formStatus  = document.getElementById('form-status');
+        var listEl      = document.getElementById('reminders-list');
+        var emptyState  = document.getElementById('empty-state');
+        if (!form) return;
+
+        function nowISTEpoch() {
+          if (espEpoch > 1000000000) return espEpoch;
+          return Math.floor(Date.now() / 1000) + IST_OFFSET;
+        }
+
+        function toISTDateStr(istEpoch) {
+          return new Date(istEpoch * 1000).toISOString().slice(0, 10);
+        }
+
+        function getCurrentISTTimeStr() {
+          var d  = new Date(nowISTEpoch() * 1000);
+          return String(d.getUTCHours()).padStart(2, '0') + ':' +
+                 String(d.getUTCMinutes()).padStart(2, '0');
+        }
+
+        function setDateConstraints() {
+          var now = nowISTEpoch();
+          dateInput.min = toISTDateStr(now);
+          dateInput.max = toISTDateStr(now + 8 * 24 * 60 * 60);
+          if (!dateInput.value) dateInput.value = toISTDateStr(now);
+          if (!timeInput.value) timeInput.value = getCurrentISTTimeStr();
+        }
+
+        function formatEpochIST(epoch) {
+          return new Date(epoch * 1000).toISOString().slice(0, 16).replace('T', ' ');
+        }
+
+        function offsetLabel(offset) {
+          if (offset === -900) return '15 min before';
+          if (offset === -300) return '5 min before';
+          return 'at event time';
+        }
+
+        function escHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function renderList() {
+          listEl.querySelectorAll('.reminder-card').forEach(function (c) { c.remove(); });
+          if (reminders.length === 0) { emptyState.style.display = ''; return; }
+          emptyState.style.display = 'none';
+
+          reminders
+            .slice()
+            .sort(function (a, b) { return a.triggerTimestamp - b.triggerTimestamp; })
+            .forEach(function (r) {
+              var card = document.createElement('div');
+              card.className = 'reminder-card';
+              card.innerHTML =
+                '<div class="reminder-msg">' + escHtml(r.message) + '</div>' +
+                '<div class="reminder-meta">EVENT: ' + formatEpochIST(r.eventTimestamp) + '</div>' +
+                '<div class="reminder-footer">' +
+                  '<span class="reminder-meta">REMIND AT: ' + formatEpochIST(r.triggerTimestamp) +
+                    ' &nbsp;(' + offsetLabel(r.reminderOffset) + ')</span>' +
+                  '<button class="delete-btn" data-id="' + r.id + '">DELETE</button>' +
+                '</div>';
+              card.querySelector('.delete-btn').addEventListener('click', function () {
+                deleteReminder(r.id, card);
+              });
+              listEl.appendChild(card);
+            });
+        }
+
+        function fetchReminders() {
+          fetch('/api/reminders')
+            .then(function (r) { return r.json(); })
+            .then(function (data) { reminders = data.reminders || []; renderList(); })
+            .catch(function () {
+              if (formStatus) formStatus.textContent = 'Failed to load reminders.';
+            });
+        }
+
+        function deleteReminder(id, cardEl) {
+          fetch('/api/reminders?id=' + encodeURIComponent(id), { method: 'DELETE' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Delete failed');
+              reminders = reminders.filter(function (x) { return x.id !== id; });
+              cardEl.remove();
+              if (reminders.length === 0) emptyState.style.display = '';
+            })
+            .catch(function () {
+              if (formStatus) formStatus.textContent = 'Delete failed.';
+            });
+        }
+
+        msgInput.addEventListener('input', function () {
+          charCounter.textContent = (200 - msgInput.value.length) + ' / 200';
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          formStatus.textContent = '';
+
+          var msg    = msgInput.value.trim();
+          var date   = dateInput.value;
+          var time   = timeInput.value;
+          var offset = offsetSel.value;
+
+          if (!msg || !date || !time) {
+            formStatus.textContent = 'All fields required.';
+            return;
+          }
+
+          var isoStr     = date + 'T' + time + ':00Z';
+          var eventEpoch = Math.floor(new Date(isoStr).getTime() / 1000);
+          if (isNaN(eventEpoch)) { formStatus.textContent = 'Invalid date/time.'; return; }
+
+          submitBtn.textContent = 'SCHEDULING...';
+          submitBtn.disabled    = true;
+
+          var params = new URLSearchParams();
+          params.append('message',        msg);
+          params.append('eventTimestamp', eventEpoch);
+          params.append('offset',         offset);
+
+          fetch('/api/reminders', { method: 'POST', body: params })
+            .then(function (r) {
+              if (!r.ok) return r.json().then(function (d) {
+                throw new Error(d.error || 'Server error');
+              });
+              return r.json();
+            })
+            .then(function (created) {
+              reminders.push(created);
+              renderList();
+              form.reset();
+              charCounter.textContent = '200 / 200';
+              setDateConstraints();
+              formStatus.textContent = 'Scheduled!';
+              setTimeout(function () { formStatus.textContent = ''; }, 2000);
+            })
+            .catch(function (err) {
+              formStatus.textContent = err.message || 'Failed to schedule.';
+            })
+            .finally(function () {
+              submitBtn.textContent = 'Schedule';
+              submitBtn.disabled    = false;
+            });
+        });
+
+        // Boot
+        setDateConstraints();
+        fetchReminders();
+      }
+
+      // ═══════════════════════════════════════════════════
+      // SERVICE WORKER REGISTRATION
+      // ═══════════════════════════════════════════════════
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script> </body> </html>

@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="SYS.RECEIPT — Settings" page="settings">
+  <div class="form-block">
+    <p class="section-label">PAPER ADVANCE</p>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label>BEFORE PRINT</label>
+        <select id="advance-before">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>AFTER PRINT</label>
+        <select id="advance-after">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="meta-bar" style="margin-top: 1.5rem;">
+      <span id="settings-status"></span>
+      <button id="save-btn" class="submit-btn">Save</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const advanceBefore = document.getElementById('advance-before');
+  const advanceAfter = document.getElementById('advance-after');
+  const saveBtn = document.getElementById('save-btn');
+  const statusEl = document.getElementById('settings-status');
+
+  // Load settings on page init
+  function loadSettings() {
+    fetch('/api/settings')
+      .then(r => r.json())
+      .then(data => {
+        if (data.paperAdvanceBefore) advanceBefore.value = data.paperAdvanceBefore;
+        if (data.paperAdvanceAfter) advanceAfter.value = data.paperAdvanceAfter;
+      })
+      .catch(err => console.error('Failed to load settings:', err));
+  }
+
+  // Save settings on button click
+  function saveSettings() {
+    const params = new URLSearchParams();
+    params.append('paperAdvanceBefore', advanceBefore.value);
+    params.append('paperAdvanceAfter', advanceAfter.value);
+
+    saveBtn.textContent = 'SAVING...';
+    saveBtn.disabled = true;
+
+    fetch('/api/settings', { method: 'POST', body: params })
+      .then(r => {
+        if (!r.ok) throw new Error('Failed to save');
+        statusEl.textContent = 'Settings saved!';
+        saveBtn.textContent = 'Save';
+        saveBtn.disabled = false;
+        setTimeout(() => { statusEl.textContent = ''; }, 2000);
+      })
+      .catch(err => {
+        statusEl.textContent = 'Error saving settings';
+        saveBtn.textContent = 'Save';
+        saveBtn.disabled = false;
+        console.error(err);
+      });
+  }
+
+  saveBtn.addEventListener('click', saveSettings);
+
+  // Load on init
+  loadSettings();
+</script>

@@ -1,0 +1,85 @@
+// ═════════════════════════════════════════════════════
+// BASE STYLES & RESETS
+// ═════════════════════════════════════════════════════
+
+@import 'variables.scss';
+
+// ── CSS Variables (theme switching) ──
+:root {
+  --bg: #{$color-dark-bg};
+  --fg: #{$color-dark-fg};
+  --border: #{$color-dark-border};
+  --muted: #{$color-dark-muted};
+}
+
+body.light {
+  --bg: #{$color-light-bg};
+  --fg: #{$color-light-fg};
+  --border: #{$color-light-border};
+  --muted: #{$color-light-muted};
+}
+
+// ── Resets ──
+html {
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-mono;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+
+  &.scrollable {
+    align-items: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: max(#{$spacing-4xl}, env(safe-area-inset-top));
+    padding-bottom: max(#{$spacing-4xl}, env(safe-area-inset-bottom));
+  }
+}
+
+// ── Font Face ──
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+// ── Accessibility ──
+:focus-visible {
+  outline: #{$border-width} solid var(--fg);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}

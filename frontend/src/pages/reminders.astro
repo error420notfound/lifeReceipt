@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="SYS.RECEIPT — Reminders" page="reminders">
+  <div class="section-label">&gt; SCHEDULE_REMINDER</div>
+
+  <form id="reminder-form" class="form-block">
+    <textarea
+      id="msg-input"
+      name="message"
+      maxlength="200"
+      rows="4"
+      class="reminder-textarea"
+      placeholder="Reminder message..."
+      required
+    ></textarea>
+    <div class="char-row"><span id="char-counter">200 / 200</span></div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label for="date-input">DATE</label>
+        <input type="date" id="date-input" required />
+      </div>
+      <div class="field-group">
+        <label for="time-input">TIME (IST)</label>
+        <input type="time" id="time-input" required />
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group full">
+        <label for="offset-select">REMIND</label>
+        <select id="offset-select" name="offset">
+          <option value="0">At the time</option>
+          <option value="-300">5 min before</option>
+          <option value="-900">15 min before</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <span id="form-status"></span>
+      <button type="submit" id="submit-btn" class="submit-btn">Schedule</button>
+    </div>
+  </form>
+
+  <div class="section-label" style="margin-top:2rem;">&gt; SCHEDULED</div>
+
+  <div id="reminders-list">
+    <div id="empty-state" class="empty-msg" style="display:none;">No reminders yet.</div>
+  </div>
+</Layout>

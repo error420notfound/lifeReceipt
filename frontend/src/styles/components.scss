@@ -1,0 +1,387 @@
+// ═════════════════════════════════════════════════════
+// COMPONENT STYLES
+// ═════════════════════════════════════════════════════
+
+@import 'variables.scss';
+
+// ── SPLASH SCREEN ──
+#splash {
+  position: fixed;
+  inset: 0;
+  background: $color-dark-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-index-splash;
+  transition: opacity $transition-normal ease;
+
+  &.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+#splash-text {
+  font-family: $font-family-mono;
+  font-size: $font-size-xl;
+  letter-spacing: 0.2em;
+  color: $color-dark-fg;
+}
+
+// ── APP SHELL ──
+#app {
+  opacity: 0;
+  transition: opacity $transition-normal ease;
+}
+
+#page-content {
+  transition: opacity $transition-fast;
+}
+
+// ── GRID BACKGROUND ──
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-size: $grid-size $grid-size;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, $grid-opacity-dark) #{$border-width}, transparent #{$border-width}),
+    linear-gradient(to bottom, rgba(255, 255, 255, $grid-opacity-dark) #{$border-width}, transparent #{$border-width});
+  z-index: $z-index-fixed;
+  background-color: #020617;
+  animation: gridMove 2.4s linear infinite;
+
+  @keyframes gridMove {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: $grid-size $grid-size, $grid-size $grid-size; }
+  }
+}
+
+body.light .grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, $grid-opacity-light) #{$border-width}, transparent #{$border-width}),
+    linear-gradient(to bottom, rgba(0, 0, 0, $grid-opacity-light) #{$border-width}, transparent #{$border-width});
+  background-color: $color-light-bg;
+}
+
+// ── LAYOUT ──
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  padding: 0 $container-padding;
+
+  @media (min-width: $breakpoint-sm) {
+    padding: 0;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: $border-width $border-style var(--border);
+  padding-bottom: $spacing-xl;
+  margin-bottom: $spacing-4xl;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+
+  > div {
+    margin-left: auto;
+  }
+}
+
+// ── BUTTONS ──
+.toggle-btn {
+  background: transparent;
+  border: $border-width $border-style var(--border);
+  color: var(--fg);
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-sm;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-block;
+
+  &:hover {
+    border-color: var(--fg);
+  }
+}
+
+.submit-btn {
+  background: var(--fg);
+  color: var(--bg);
+  border: none;
+  padding: $spacing-lg $spacing-2xl;
+  font-family: inherit;
+  cursor: pointer;
+  margin: 0;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.delete-btn {
+  background: transparent;
+  color: var(--muted);
+  border: $border-width $border-style var(--border);
+  padding: $spacing-xs $spacing-md;
+  font-size: $font-size-xs;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+// ── STATUS INDICATOR ──
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $font-size-base;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--fg);
+  border-radius: 50%;
+  animation: pulse 1.6s infinite;
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.3;
+      transform: scale(0.6);
+    }
+  }
+}
+
+// ── FORM ELEMENTS ──
+textarea,
+.list-input,
+input[type="date"],
+input[type="time"],
+select {
+  background: rgba(255, 255, 255, $backdrop-opacity-dark);
+  border: $border-width $border-style var(--border);
+  color: var(--fg);
+  padding: $spacing-xl;
+  font-family: inherit;
+  outline: none;
+  backdrop-filter: blur($backdrop-blur);
+  -webkit-backdrop-filter: blur($backdrop-blur);
+  caret-color: var(--fg);
+
+  body.light & {
+    background: rgba(255, 255, 255, $backdrop-opacity-light);
+  }
+
+  &:focus {
+    border-color: var(--fg);
+  }
+}
+
+textarea {
+  width: 100%;
+  resize: none;
+}
+
+.list-input {
+  width: 100%;
+  padding: $spacing-lg $spacing-xl;
+  font-size: $font-size-lg;
+}
+
+input[type="date"],
+input[type="time"],
+select {
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-base;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+
+  body.light & {
+    color-scheme: light;
+  }
+}
+
+// ── FORM LAYOUT ──
+.meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-xl;
+  font-size: $font-size-base;
+}
+
+.field-row {
+  display: flex;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  flex: 1;
+
+  &.full {
+    flex: 1 1 100%;
+  }
+
+  label {
+    font-size: $font-size-xs;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+}
+
+.char-row {
+  font-size: $font-size-xs;
+  color: var(--muted);
+  text-align: right;
+  margin-top: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+// ── FORM BLOCKS ──
+.form-block {
+  border: $border-width $border-style var(--border);
+  padding: $spacing-2xl;
+  background: rgba(255, 255, 255, $backdrop-opacity-dark);
+  backdrop-filter: blur($backdrop-blur);
+  -webkit-backdrop-filter: blur($backdrop-blur);
+
+  body.light & {
+    background: rgba(255, 255, 255, $backdrop-opacity-light);
+  }
+}
+
+// ── SECTION LABELS ──
+.section-label {
+  font-size: $font-size-xs;
+  color: var(--muted);
+  margin-bottom: $spacing-lg;
+  letter-spacing: 0.05em;
+}
+
+// ── LIST ITEMS ──
+.list-items {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-lg;
+  font-size: $font-size-base;
+  color: var(--muted);
+}
+
+// ── REMINDER CARDS ──
+.reminder-card {
+  border: $border-width $border-style var(--border);
+  padding: $spacing-xl;
+  background: rgba(255, 255, 255, $backdrop-opacity-dark);
+
+  body.light & {
+    background: rgba(255, 255, 255, $backdrop-opacity-light);
+  }
+}
+
+.reminder-msg {
+  font-size: $font-size-md;
+  word-break: break-word;
+  margin-bottom: $spacing-md;
+}
+
+.reminder-meta {
+  font-size: $font-size-sm;
+  color: var(--muted);
+}
+
+.reminder-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.reminder-textarea {
+  padding: $spacing-lg $spacing-xl;
+  font-size: $font-size-md;
+}
+
+// ── EMPTY STATE ──
+.empty-msg {
+  font-size: $font-size-base;
+  color: var(--muted);
+  padding: $spacing-xl 0;
+}
+
+// ── INFO BLOCK ──
+.info-block {
+  border: $border-width $border-style var(--border);
+  padding: $spacing-3xl;
+  backdrop-filter: blur($backdrop-blur);
+  -webkit-backdrop-filter: blur($backdrop-blur);
+  background: rgba(255, 255, 255, $backdrop-opacity-dark);
+
+  body.light & {
+    background: rgba(255, 255, 255, $backdrop-opacity-light);
+  }
+
+  .line {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: $line-height-normal;
+    color: var(--fg);
+  }
+
+  .blank {
+    line-height: 0.8;
+  }
+}
+
+// ── CURSOR ANIMATION ──
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 0.8em;
+  background: var(--fg);
+  vertical-align: middle;
+  animation: blink 1s infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+// ── FORM STATUS ──
+#form-status {
+  font-size: $font-size-xs;
+  color: var(--muted);
+}
+
+// ── NAV GROUPS ──
+.nav-group {
+  display: flex;
+  gap: $spacing-lg;
+}

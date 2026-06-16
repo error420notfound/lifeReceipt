@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="SYS.RECEIPT" page="index">
+  <form id="receipt-form">
+    <textarea
+      id="msg-input"
+      name="message"
+      maxlength="200"
+      rows="5"
+      placeholder="Enter transmission..."
+      required
+    ></textarea>
+    <div class="meta-bar">
+      <span id="char-counter">200 / 200</span>
+      <button type="submit" id="submit-btn" class="submit-btn">Transmit</button>
+    </div>
+  </form>
+</Layout>

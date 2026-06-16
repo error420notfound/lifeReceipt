@@ -1,0 +1,62 @@
+// ═════════════════════════════════════════════════════
+// DESIGN TOKENS
+// ═════════════════════════════════════════════════════
+
+// ── Color Palette ──
+$color-dark-bg: #030303;
+$color-dark-fg: #f4f4f5;
+$color-dark-border: #27272a;
+$color-dark-muted: #71717a;
+
+$color-light-bg: #f8fafc;
+$color-light-fg: #020617;
+$color-light-border: #e4e4e7;
+$color-light-muted: #52525b;
+
+// ── Typography ──
+$font-family-mono: 'Space Mono', 'Courier New', Courier, monospace;
+$font-size-xs: 0.65rem;
+$font-size-sm: 0.7rem;
+$font-size-base: 0.8rem;
+$font-size-md: 0.85rem;
+$font-size-lg: 0.9rem;
+$font-size-xl: 1.2rem;
+
+$line-height-tight: 1;
+$line-height-normal: 1.6;
+
+// ── Spacing ──
+$spacing-xs: 0.2rem;
+$spacing-sm: 0.3rem;
+$spacing-md: 0.5rem;
+$spacing-lg: 0.75rem;
+$spacing-xl: 1rem;
+$spacing-2xl: 1.25rem;
+$spacing-3xl: 1.5rem;
+$spacing-4xl: 2rem;
+
+// ── Sizing ──
+$container-max-width: 480px;
+$container-padding: 20px;
+$grid-size: 32px;
+
+// ── Effects ──
+$backdrop-blur: 5px;
+$border-width: 1px;
+$border-style: solid;
+$transition-fast: 150ms;
+$transition-normal: 300ms;
+
+// ── Z-Index ──
+$z-index-fixed: -1;
+$z-index-splash: 100;
+
+// ── Media Queries ──
+$breakpoint-sm: 640px;
+
+// ── Opacity ──
+$grid-opacity-dark: 0.1;
+$grid-opacity-light: 0.08;
+$backdrop-opacity-dark: 0.05;
+$backdrop-opacity-light: 0.6;
+$active-nav-opacity: 0.4;

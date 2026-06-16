@@ -1,0 +1,18 @@
+{
+  "name": "Sys.Receipt",
+  "short_name": "Receipt",
+  "description": "Hardware task tracker. No cloud. Just signal and paper.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#030303",
+  "background_color": "#030303",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
