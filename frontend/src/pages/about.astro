@@ -2,19 +2,43 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="SYS.RECEIPT — Info" page="about">
-  <div class="info-block">
-    <p class="line">&gt; SYSTEM_INFO</p>
-    <p class="line blank">&nbsp;</p>
-    <p class="line">Sys.Receipt is a hardware task tracker and productivity</p>
-    <p class="line">tool running on an ESP32 microcontroller.</p>
-    <p class="line blank">&nbsp;</p>
-    <p class="line">Transmit short notes, reminders, or tasks — they are</p>
-    <p class="line">printed directly to a thermal receipt printer via the</p>
-    <p class="line">onboard firmware.</p>
-    <p class="line blank">&nbsp;</p>
-    <p class="line">No cloud. No accounts. Just signal and paper.</p>
-    <p class="line blank">&nbsp;</p>
-    <p class="line">&gt; STATUS: OPERATIONAL <span class="cursor"></span></p>
+<Layout title="LifeReceipt — Info" page="about">
+  <section class="page-intro page-intro--editorial">
+    <h1>Paper, on purpose.</h1>
+    <p>LifeReceipt is a private hardware task tracker running on an ESP32.</p>
+    <p>Send notes, lists, and reminders directly to a thermal printer. No cloud. No accounts.</p>
+  </section>
+
+  <div class="printer-illustration" aria-hidden="true">
+    <svg viewBox="0 0 520 220">
+      <path class="printer-illustration__glow" d="M80 150c90-80 270-110 360-20"></path>
+      <rect x="146" y="78" width="228" height="106" rx="22"></rect>
+      <path d="M190 78V30h140v48M190 145h140v58l-17-10-18 10-18-10-18 10-18-10-17 10-18-10-16 10v-58Z"></path>
+      <path d="M220 58h80M220 166h80M220 182h52"></path>
+      <circle cx="335" cy="112" r="6"></circle>
+    </svg>
   </div>
+
+  <section class="principles" aria-label="LifeReceipt principles">
+    <article>
+      <span>01</span>
+      <div><h2>Local</h2><p>Runs on your network.</p></div>
+    </article>
+    <article>
+      <span>02</span>
+      <div><h2>Private</h2><p>Your data stays at home.</p></div>
+    </article>
+    <article>
+      <span>03</span>
+      <div><h2>Immediate</h2><p>Thoughts become paper.</p></div>
+    </article>
+  </section>
+
+  <section class="system-panel" aria-labelledby="system-heading">
+    <h2 id="system-heading">System</h2>
+    <dl>
+      <div><dt>Device</dt><dd>lifereceipt.local</dd></div>
+      <div><dt>Status</dt><dd><span class="section-heading-dot"></span> Operational</dd></div>
+    </dl>
+  </section>
 </Layout>

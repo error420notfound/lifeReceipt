@@ -2,13 +2,27 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="SYS.RECEIPT — List" page="list">
-  <div class="list-items" id="list-items"></div>
-  <div class="list-footer">
-    <button type="button" id="add-btn" class="toggle-btn">ADD ITEM (+)</button>
-    <span id="item-count">0 / 12</span>
-  </div>
-  <div class="meta-bar" style="justify-content:flex-end; margin-top:1.5rem;">
-    <button id="submit-btn" class="submit-btn">Transmit</button>
-  </div>
+<Layout title="LifeReceipt — List" page="list">
+  <section class="page-intro">
+    <h1>Print a list</h1>
+    <p>Build a checklist for the next receipt.</p>
+  </section>
+
+  <section class="list-builder" aria-label="Receipt list builder">
+    <div id="list-items" class="list-items"></div>
+    <div class="list-toolbar">
+      <button type="button" id="add-btn" class="secondary-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        Add item
+      </button>
+      <span id="item-count">0 / 12</span>
+    </div>
+    <button id="submit-btn" class="primary-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 14h12v8H6z"></path>
+      </svg>
+      Print list
+    </button>
+  </section>
 </Layout>

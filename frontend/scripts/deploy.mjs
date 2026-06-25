@@ -12,7 +12,7 @@ const buildDir  = join(root, '..', 'data_build_tmp'); // Astro's outDir
 const dataDir   = join(root, '..', 'data');           // LittleFS source
 
 // Files managed by firmware — never delete these
-const PRESERVE = new Set(['config.json', 'reminders.json']);
+const PRESERVE = new Set(['config.json', 'reminders.json', 'history.json', 'qrcode.bmp']);
 
 // Astro content-collection stubs — not needed by the ESP32
 const EXCLUDE = new Set(['content-assets.mjs', 'content-modules.mjs']);
@@ -33,6 +33,14 @@ cpSync(buildDir, dataDir, {
   filter: (src) => !EXCLUDE.has(src.split(/[/\\]/).pop()),
 });
 console.log(`  Copied build output → data/`);
+
+const indexPath = join(dataDir, 'index.html');
+if (!existsSync(indexPath)) {
+  console.error('\nDeploy failed: data/index.html is missing after copying the Astro build output.');
+  console.error('The ESP32 firmware serves /index.html for the root page, so the filesystem bundle is incomplete.');
+  process.exit(1);
+}
+console.log(`  Verified: data/index.html`);
 
 // Clean up the temporary build directory
 rmSync(buildDir, { recursive: true, force: true });

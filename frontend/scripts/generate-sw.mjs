@@ -17,7 +17,7 @@ const { count, size, warnings } = await generateSW({
   globPatterns: ['**/*.{html,woff2,svg,json}'],
 
   // Exclude firmware-managed files and the SW itself
-  globIgnores: ['config.json', 'reminders.json', 'sw.js'],
+  globIgnores: ['config.json', 'reminders.json', 'history.json', 'sw.js'],
 
   skipWaiting:          true,  // New SW activates immediately on install
   clientsClaim:         true,  // Takes control of existing clients right away
@@ -25,6 +25,10 @@ const { count, size, warnings } = await generateSW({
   sourcemap:            false, // No .map file — saves ~150KB on LittleFS
 
   runtimeCaching: [{
+    // Print history must always reflect the device's live 24-hour log.
+    urlPattern: /\/api\/history$/,
+    handler: 'NetworkOnly',
+  }, {
     // All API calls: network-first with 5s fallback to cache
     urlPattern: /^\/api\//,
     handler: 'NetworkFirst',

@@ -1,14 +1,46 @@
 ---
 const { title, page } = Astro.props;
 
-const subtitles: Record<string, string> = {
-  index:     'Sys.Receipt',
-  list:      'Sys.Receipt // LIST',
-  reminders: 'Sys.Receipt // REMINDERS',
-  about:     'Sys.Receipt // INFO',
-  settings:  'Sys.Receipt // SETTINGS',
+const pageTitles: Record<string, string> = {
+  index: 'LifeReceipt',
+  list: 'LifeReceipt — List',
+  reminders: 'LifeReceipt — Reminders',
+  about: 'LifeReceipt — Info',
+  settings: 'LifeReceipt — Settings',
 };
-const initialTitle = subtitles[page] ?? 'Sys.Receipt';
+
+const navItems = [
+  {
+    href: '/',
+    page: 'index',
+    label: 'Message',
+    icon: '<path d="M5 19h4l10-10-4-4L5 15v4Z"/><path d="m13.5 6.5 4 4"/><path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>',
+  },
+  {
+    href: '/list',
+    page: 'list',
+    label: 'List',
+    icon: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+  },
+  {
+    href: '/reminders',
+    page: 'reminders',
+    label: 'Reminders',
+    icon: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  },
+  {
+    href: '/about',
+    page: 'about',
+    label: 'Info',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  },
+  {
+    href: '/settings',
+    page: 'settings',
+    label: 'Settings',
+    icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.1A1.7 1.7 0 0 0 8 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 3.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2V9.6h.1A1.7 1.7 0 0 0 3.6 8a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8 3.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2h4v.1A1.7 1.7 0 0 0 15 3.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 8c.12.38.34.72.64 1 .3.25.68.4 1.07.4H21v4h-.1a1.7 1.7 0 0 0-1.5 1.6Z"/>',
+  },
+];
 ---
 
 <!DOCTYPE html>
@@ -16,159 +48,194 @@ const initialTitle = subtitles[page] ?? 'Sys.Receipt';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Send notes, lists, and reminders directly to your local thermal printer." />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" id="theme-color-meta" content="#030303" />
+    <meta name="theme-color" id="theme-color-meta" content="#f6f7f2" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Receipt" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="LifeReceipt" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="mask-icon" href="/icon.svg" color="#f4f4f5" />
-    <meta name="msapplication-TileColor" content="#030303" />
-    <title>{title}</title>
+    <link rel="mask-icon" href="/icon.svg" color="#169447" />
+    <meta name="msapplication-TileColor" content="#f6f7f2" />
+    <title>{title || pageTitles[page]}</title>
 
     <style is:global>
       @import '../styles/global.scss';
     </style>
   </head>
 
-  <body>
-    <!-- Splash: covers viewport on first load, JS fades it out -->
-    <div id="splash">
-      <div id="splash-text">SYS.RECEIPT</div>
-    </div>
+  <body data-page={page}>
+    <a class="skip-link" href="#page-content">Skip to content</a>
 
-    <!-- App shell: starts invisible, JS fades it in after splash -->
-    <div id="app">
-      <div class="grid-bg"></div>
-      <div class="container">
-        <div class="header">
-          <h1 id="page-h1">{initialTitle} <span id="device-title" style="font-size:0.55em;opacity:0.45;font-weight:400;"></span></h1>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <div class="status"><span class="status-dot"></span>ONLINE</div>
-            <a href="/"          class="toggle-btn nav-link" style="text-decoration:none;">MSG</a>
-            <a href="/list"      class="toggle-btn nav-link" style="text-decoration:none;">LIST</a>
-            <a href="/reminders" class="toggle-btn nav-link" style="text-decoration:none;">REMIND</a>
-            <a href="/about"     class="toggle-btn nav-link" style="text-decoration:none;">INFO</a>
-            <a href="/settings"  class="toggle-btn nav-link" style="text-decoration:none;">SETTINGS</a>
-            <button class="toggle-btn" id="theme-toggle">LIGHT</button>
-          </div>
-        </div>
-        <main id="page-content">
-          <slot />
-        </main>
+    <div id="splash" aria-hidden="true">
+      <div class="brand-mark brand-mark--splash">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3h12v18l-2.4-1.6L13.2 21l-2.4-1.6L8.4 21 6 19.4V3Z"></path>
+          <path d="M9 8h6M9 12h4"></path>
+        </svg>
       </div>
     </div>
 
+    <div id="app">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <header class="app-header">
+        <a class="brand" href="/" aria-label="LifeReceipt home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12v18l-2.4-1.6L13.2 21l-2.4-1.6L8.4 21 6 19.4V3Z"></path>
+              <path d="M9 8h6M9 12h4"></path>
+            </svg>
+          </span>
+          <span>LifeReceipt</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <a href={item.href} class:list={['desktop-nav__link', 'nav-link', { active: page === item.page }]}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <div class="connection" id="connection-status" role="status">
+            <span class="connection__dot"></span>
+            <span class="connection__label">Online</span>
+          </div>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-shell">
+        <slot />
+      </main>
+
+      <footer class="device-footer">
+        <span id="device-title">lifereceipt.local</span>
+        <span>Local. Private. Immediate.</span>
+      </footer>
+
+      <nav class="mobile-nav" aria-label="Primary navigation">
+        {navItems.map((item) => (
+          <a href={item.href} class:list={['mobile-nav__link', 'nav-link', { active: page === item.page }]}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon}></svg>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
     <script is:inline>
-      // ═══════════════════════════════════════════════════
-      // GLOBAL STATE (persists across SPA navigations)
-      // ═══════════════════════════════════════════════════
-      var espEpoch   = 0;
+      var espEpoch = 0;
       var deviceName = '';
+      var _navId = 0;
+      var _splashStartedAt = Date.now();
 
       var PAGE_TITLES = {
-        '/':          'Sys.Receipt',
-        '/list':      'Sys.Receipt // LIST',
-        '/reminders': 'Sys.Receipt // REMINDERS',
-        '/about':     'Sys.Receipt // INFO',
-        '/settings':  'Sys.Receipt // SETTINGS',
+        '/': 'LifeReceipt',
+        '/list': 'LifeReceipt — List',
+        '/reminders': 'LifeReceipt — Reminders',
+        '/about': 'LifeReceipt — Info',
+        '/settings': 'LifeReceipt — Settings',
       };
-
-      // ═══════════════════════════════════════════════════
-      // BOOT — runs once on initial page load
-      // ═══════════════════════════════════════════════════
-      // Splash dismissed when init is done AND ≥200ms have elapsed.
-      // No arbitrary long delay; on fast loads ≤200ms min prevents flicker.
-      var _splashInitDone    = false;
-      var _splashMinTimeDone = false;
-
-      function tryDismissSplash() {
-        if (!_splashInitDone || !_splashMinTimeDone) return;
-        document.getElementById('splash').classList.add('hidden');
-        document.getElementById('app').style.opacity = '1';
-      }
 
       document.addEventListener('DOMContentLoaded', function () {
         initTheme();
-
-        fetchConfig();
-        updateBodyScroll(location.pathname);
         updateNav(location.pathname);
         initPage(location.pathname);
-
-        _splashInitDone = true;
-        tryDismissSplash();
-
-        setTimeout(function () { _splashMinTimeDone = true; tryDismissSplash(); }, 200);
+        fetchConfig();
+        dismissSplash();
       });
 
-      // ═══════════════════════════════════════════════════
-      // THEME SYSTEM
-      // ═══════════════════════════════════════════════════
-      var _themeBtn;
-      var _prefersDark;
+      function dismissSplash() {
+        var wait = Math.max(0, 260 - (Date.now() - _splashStartedAt));
+        setTimeout(function () {
+          document.getElementById('splash').classList.add('hidden');
+          document.getElementById('app').classList.add('ready');
+        }, wait);
+      }
 
       function initTheme() {
-        _themeBtn    = document.getElementById('theme-toggle');
-        _prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+        var stored = localStorage.getItem('theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(theme);
 
-        var stored  = localStorage.getItem('theme');
-        var isLight = stored ? stored === 'light' : !_prefersDark.matches;
-        applyTheme(isLight);
-
-        _prefersDark.addEventListener('change', function (e) {
-          if (!localStorage.getItem('theme')) applyTheme(!e.matches);
+        var toggle = document.getElementById('theme-toggle');
+        toggle.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme', next);
+          applyTheme(next);
         });
 
-        _themeBtn.addEventListener('click', function () {
-          var nowLight = !document.body.classList.contains('light');
-          localStorage.setItem('theme', nowLight ? 'light' : 'dark');
-          applyTheme(nowLight);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (event) {
+          if (!localStorage.getItem('theme')) applyTheme(event.matches ? 'dark' : 'light');
         });
       }
 
-      function applyTheme(isLight) {
-        document.body.classList.toggle('light', isLight);
-        if (_themeBtn) _themeBtn.textContent = isLight ? 'DARK' : 'LIGHT';
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        var toggle = document.getElementById('theme-toggle');
+        if (toggle) toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         var meta = document.getElementById('theme-color-meta');
-        if (meta) meta.content = isLight ? '#f8fafc' : '#030303';
+        if (meta) meta.content = theme === 'dark' ? '#101411' : '#f6f7f2';
+        document.querySelectorAll('[data-theme-choice]').forEach(function (button) {
+          var selected = button.dataset.themeChoice === theme;
+          button.classList.toggle('active', selected);
+          button.setAttribute('aria-pressed', String(selected));
+        });
       }
 
-      // ═══════════════════════════════════════════════════
-      // CONFIG — fetched once, cached globally
-      // ═══════════════════════════════════════════════════
       function fetchConfig() {
-        fetch('/api/config')
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            deviceName = d.deviceName || '';
-            if (d.currentEpoch > 1000000000) espEpoch = d.currentEpoch;
-            updateDeviceTitle();
+        fetch('/api/config', { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('Device unavailable');
+            return response.json();
           })
-          .catch(function () {});
+          .then(function (data) {
+            deviceName = data.deviceName || '';
+            if (data.currentEpoch > 1000000000) espEpoch = data.currentEpoch;
+            updateDeviceTitle();
+            setConnection(true);
+          })
+          .catch(function () {
+            setConnection(false);
+          });
+      }
+
+      function setConnection(online) {
+        var el = document.getElementById('connection-status');
+        if (!el) return;
+        el.classList.toggle('offline', !online);
+        var label = el.querySelector('.connection__label');
+        if (label) label.textContent = online ? 'Online' : 'Offline';
       }
 
       function updateDeviceTitle() {
         var el = document.getElementById('device-title');
-        if (el && deviceName) el.textContent = '/ ' + deviceName;
+        if (el) el.textContent = deviceName || 'lifereceipt.local';
       }
 
-      // ═══════════════════════════════════════════════════
-      // SPA NAVIGATION
-      // ═══════════════════════════════════════════════════
-      // _navId guard: rapid taps only apply the most recent navigation.
-      var _navId = 0;
-
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('a[href]');
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href]');
         if (!link) return;
         var href = link.getAttribute('href');
-        if (!href || !href.startsWith('/')) return;
-        if (href.startsWith('/api')) return;
-        if (href.includes('#')) return;
-        if (href === location.pathname) return;
-        e.preventDefault();
+        if (!href || !href.startsWith('/') || href.startsWith('/api') || href.includes('#')) return;
+        if (href === location.pathname) {
+          event.preventDefault();
+          return;
+        }
+        event.preventDefault();
         navigateTo(href, true);
       });
 
@@ -177,337 +244,486 @@ const initialTitle = subtitles[page] ?? 'Sys.Receipt';
       });
 
       function navigateTo(href, push) {
-        var thisNav = ++_navId;
+        var navId = ++_navId;
         var content = document.getElementById('page-content');
+        content.classList.add('leaving');
 
-        // Dim to 0.3 — not 0 — so user sees page is loading on slow WiFi
-        content.style.transition = 'opacity 150ms';
-        content.style.opacity    = '0.3';
-
-        var fadePromise  = new Promise(function (resolve) { setTimeout(resolve, 150); });
-        var fetchPromise = fetch(href).then(function (r) { return r.text(); });
-
-        Promise.all([fadePromise, fetchPromise])
+        Promise.all([
+          new Promise(function (resolve) { setTimeout(resolve, 120); }),
+          fetch(href).then(function (response) {
+            if (!response.ok) throw new Error('Navigation failed');
+            return response.text();
+          }),
+        ])
           .then(function (results) {
-            if (thisNav !== _navId) return; // stale — newer nav in flight
-
-            var doc        = new DOMParser().parseFromString(results[1], 'text/html');
-            var newContent = doc.getElementById('page-content');
-            if (newContent) content.innerHTML = newContent.innerHTML;
-
+            if (navId !== _navId) return;
+            var doc = new DOMParser().parseFromString(results[1], 'text/html');
+            var next = doc.getElementById('page-content');
+            if (!next) throw new Error('Page content missing');
+            content.innerHTML = next.innerHTML;
             if (push) history.pushState({}, '', href);
-            document.title = doc.title;
-
+            document.title = PAGE_TITLES[href] || 'LifeReceipt';
+            document.body.dataset.page = pathToPage(href);
             updateNav(href);
-            updateBodyScroll(href);
-            updatePageTitle(href);
             initPage(href);
-
-            content.style.opacity = '1';
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            content.classList.remove('leaving');
+            content.focus({ preventScroll: true });
           })
           .catch(function () {
-            if (thisNav !== _navId) return;
-            window.location.href = href; // graceful fallback
+            window.location.href = href;
           });
       }
 
+      function pathToPage(path) {
+        if (path === '/') return 'index';
+        return path.slice(1);
+      }
+
       function updateNav(path) {
-        document.querySelectorAll('a.nav-link').forEach(function (link) {
-          var isActive = link.getAttribute('href') === path;
-          link.style.opacity       = isActive ? '0.4' : '';
-          link.style.pointerEvents = isActive ? 'none' : '';
+        document.querySelectorAll('.nav-link').forEach(function (link) {
+          var active = link.getAttribute('href') === path;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
         });
       }
 
-      function updateBodyScroll(path) {
-        var scrollable = (path === '/list' || path === '/reminders');
-        document.body.classList.toggle('scrollable', scrollable);
-        if (!scrollable) window.scrollTo(0, 0);
-      }
-
-      function updatePageTitle(path) {
-        var h1 = document.getElementById('page-h1');
-        if (!h1) return;
-        var subtitle = PAGE_TITLES[path] || 'Sys.Receipt';
-        h1.innerHTML = subtitle +
-          ' <span id="device-title" style="font-size:0.55em;opacity:0.45;font-weight:400;"></span>';
-        updateDeviceTitle();
-      }
-
-      // ═══════════════════════════════════════════════════
-      // PAGE DISPATCHER
-      // ═══════════════════════════════════════════════════
       function initPage(path) {
-        if (path === '/' || path === '')  initIndex();
-        else if (path === '/list')        initList();
-        else if (path === '/reminders')   initReminders();
-        // about: no dynamic init needed
+        if (path === '/' || path === '') initIndex();
+        else if (path === '/list') initList();
+        else if (path === '/reminders') initReminders();
+        else if (path === '/settings') initSettings();
       }
 
-      // ═══════════════════════════════════════════════════
-      // INDEX PAGE
-      // ═══════════════════════════════════════════════════
+      function showToast(message, tone) {
+        var region = document.getElementById('toast-region');
+        var toast = document.createElement('div');
+        toast.className = 'toast' + (tone ? ' toast--' + tone : '');
+        toast.textContent = message;
+        region.appendChild(toast);
+        requestAnimationFrame(function () { toast.classList.add('visible'); });
+        setTimeout(function () {
+          toast.classList.remove('visible');
+          setTimeout(function () { toast.remove(); }, 180);
+        }, 2600);
+      }
+
+      function setButtonBusy(button, busy, busyText) {
+        if (!button) return;
+        if (busy) {
+          button.dataset.label = button.textContent;
+          button.textContent = busyText;
+          button.disabled = true;
+        } else {
+          button.textContent = button.dataset.label || button.textContent;
+          button.disabled = false;
+        }
+      }
+
+      function postPrint(message, type) {
+        var params = new URLSearchParams();
+        params.append('message', message);
+        params.append('type', type);
+        return fetch('/api/submit', { method: 'POST', body: params })
+          .then(function (response) {
+            if (!response.ok) {
+              return response.json().catch(function () { return {}; }).then(function (data) {
+                throw new Error(data.error || 'Unable to reach the printer');
+              });
+            }
+            return response.json();
+          });
+      }
+
       function initIndex() {
-        var form    = document.getElementById('receipt-form');
-        var input   = document.getElementById('msg-input');
-        var counter = document.getElementById('char-counter');
-        var btn     = document.getElementById('submit-btn');
+        var form = document.getElementById('receipt-form');
         if (!form) return;
+        var input = document.getElementById('msg-input');
+        var counter = document.getElementById('char-counter');
+        var button = document.getElementById('submit-btn');
+        var historyDialog = document.getElementById('history-dialog');
 
-        input.addEventListener('input', function () {
-          counter.textContent = (200 - input.value.length) + ' / 200';
-        });
+        function updateCounter() {
+          counter.textContent = input.value.length + ' / 200';
+        }
 
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          btn.textContent   = 'SENDING...';
-          btn.style.opacity = '0.5';
-
-          fetch('/api/submit', { method: 'POST', body: new URLSearchParams(new FormData(form)) })
-            .then(function (r) {
-              if (!r.ok) throw new Error('Server error');
+        input.addEventListener('input', updateCounter);
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var message = input.value.trim();
+          if (!message) return;
+          setButtonBusy(button, true, 'Sending to printer…');
+          postPrint(message, 'message')
+            .then(function () {
               form.reset();
-              counter.textContent = '200 / 200';
+              updateCounter();
+              showToast('Receipt queued for printing', 'success');
+              setTimeout(fetchHistory, 700);
+              setTimeout(fetchHistory, 1800);
             })
-            .catch(function () {})
+            .catch(function (error) {
+              showToast(error.message, 'error');
+            })
             .finally(function () {
-              btn.textContent   = 'Transmit';
-              btn.style.opacity = '1';
+              setButtonBusy(button, false);
             });
         });
+
+        var openHistory = document.getElementById('open-history');
+        var closeHistory = document.getElementById('close-history');
+        if (openHistory && historyDialog) openHistory.addEventListener('click', function () { historyDialog.showModal(); });
+        if (closeHistory && historyDialog) closeHistory.addEventListener('click', function () { historyDialog.close(); });
+        if (historyDialog) historyDialog.addEventListener('click', function (event) {
+          if (event.target === historyDialog) historyDialog.close();
+        });
+
+        fetchHistory();
       }
 
-      // ═══════════════════════════════════════════════════
-      // LIST PAGE
-      // ═══════════════════════════════════════════════════
+      function fetchHistory() {
+        var latest = document.getElementById('latest-print');
+        var list = document.getElementById('history-list');
+        if (!latest || !list) return;
+
+        fetch('/api/history', { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('History unavailable');
+            return response.json();
+          })
+          .then(function (data) {
+            renderHistory(data.history || []);
+          })
+          .catch(function () {
+            latest.innerHTML = '<p class="empty-state">Recent prints will appear here when the device is available.</p>';
+            list.innerHTML = '<p class="empty-state">History is unavailable while the device is offline.</p>';
+          });
+      }
+
+      function renderHistory(history) {
+        var latest = document.getElementById('latest-print');
+        var list = document.getElementById('history-list');
+        var historyCount = document.getElementById('history-count');
+        if (!latest || !list) return;
+
+        if (history.length === 0) {
+          latest.innerHTML = '<p class="empty-state">No completed prints in the last 24 hours.</p>';
+          list.innerHTML = '<p class="empty-state">Your completed prints will be kept here for 24 hours.</p>';
+          if (historyCount) historyCount.textContent = '0 prints';
+          return;
+        }
+
+        latest.innerHTML = historyCard(history[0], true);
+        list.innerHTML = history.map(function (entry) { return historyCard(entry, false); }).join('');
+        if (historyCount) historyCount.textContent = history.length + (history.length === 1 ? ' print' : ' prints');
+      }
+
+      function historyCard(entry, featured) {
+        return '<article class="receipt-preview' + (featured ? ' receipt-preview--featured' : '') + '">' +
+          '<div class="receipt-preview__meta"><span>' + escapeHtml(labelForType(entry.type)) + '</span><time>' +
+          escapeHtml(formatRelativeTime(entry.printedAt)) + '</time></div>' +
+          '<p>' + escapeHtml(entry.content) + '</p>' +
+          '<div class="receipt-preview__status"><span class="status-check">✓</span> Printed</div>' +
+          '</article>';
+      }
+
+      function labelForType(type) {
+        if (type === 'list') return 'List';
+        if (type === 'reminder') return 'Reminder';
+        return 'Message';
+      }
+
+      function formatRelativeTime(epoch) {
+        var deviceNow = espEpoch > 1000000000 ? espEpoch : Math.floor(Date.now() / 1000) + 19800;
+        var seconds = Math.max(0, deviceNow - Number(epoch));
+        if (seconds < 60) return 'Just now';
+        if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+        if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
+        return 'Yesterday';
+      }
+
       function initList() {
-        var MAX       = 12;
+        var MAX = 12;
         var listItems = document.getElementById('list-items');
-        var addBtn    = document.getElementById('add-btn');
-        var countEl   = document.getElementById('item-count');
-        var submitBtn = document.getElementById('submit-btn');
+        var addButton = document.getElementById('add-btn');
+        var count = document.getElementById('item-count');
+        var submit = document.getElementById('submit-btn');
         if (!listItems) return;
 
-        function updateCount() {
-          var n = listItems.querySelectorAll('.list-input').length;
-          countEl.textContent  = n + ' / ' + MAX;
-          addBtn.disabled      = n >= MAX;
-          addBtn.style.opacity = n >= MAX ? '0.4' : '1';
+        function rows() {
+          return Array.from(listItems.querySelectorAll('.list-row'));
         }
 
-        function addItem() {
-          var input         = document.createElement('input');
-          input.type        = 'text';
-          input.maxLength   = 32;
-          input.placeholder = 'item text...';
-          input.className   = 'list-input';
-          listItems.appendChild(input);
-          input.focus();
-          updateCount();
+        function updateRows() {
+          rows().forEach(function (row, index) {
+            row.querySelector('.list-row__index').textContent = String(index + 1).padStart(2, '0');
+            row.querySelector('.list-remove').disabled = rows().length === 1;
+          });
+          count.textContent = rows().length + ' / ' + MAX;
+          addButton.disabled = rows().length >= MAX;
         }
 
-        addItem();
+        function addItem(value) {
+          if (rows().length >= MAX) return;
+          var row = document.createElement('div');
+          row.className = 'list-row';
+          row.innerHTML =
+            '<span class="list-row__index"></span>' +
+            '<input class="list-input" type="text" maxlength="32" placeholder="Add an item" aria-label="List item" />' +
+            '<button class="list-remove" type="button" aria-label="Remove item">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+            '</button>';
+          row.querySelector('input').value = value || '';
+          row.querySelector('.list-remove').addEventListener('click', function () {
+            if (rows().length > 1) {
+              row.remove();
+              updateRows();
+            }
+          });
+          listItems.appendChild(row);
+          updateRows();
+          if (!value) row.querySelector('input').focus();
+        }
 
-        addBtn.addEventListener('click', function () {
-          if (listItems.querySelectorAll('.list-input').length < MAX) addItem();
-        });
-
-        submitBtn.addEventListener('click', function () {
-          var inputs  = Array.from(listItems.querySelectorAll('.list-input'));
-          var lines   = inputs.map(function (i) { return i.value.trim(); }).filter(Boolean);
-          if (lines.length === 0) return;
-
-          var message = lines.map(function (v) { return '[ ] ' + v; }).join('\n');
-          submitBtn.textContent   = 'SENDING...';
-          submitBtn.style.opacity = '0.5';
-
-          var body = new URLSearchParams();
-          body.append('message', message);
-
-          fetch('/api/submit', { method: 'POST', body: body })
-            .then(function (r) {
-              if (!r.ok) throw new Error('Server error');
-              while (listItems.firstChild) listItems.removeChild(listItems.firstChild);
-              addItem();
-              updateCount();
+        addItem('');
+        addButton.addEventListener('click', function () { addItem(''); });
+        submit.addEventListener('click', function () {
+          var values = rows().map(function (row) { return row.querySelector('input').value.trim(); }).filter(Boolean);
+          if (!values.length) {
+            showToast('Add at least one list item', 'error');
+            return;
+          }
+          var message = values.map(function (value) { return '[ ] ' + value; }).join('\n');
+          setButtonBusy(submit, true, 'Sending to printer…');
+          postPrint(message, 'list')
+            .then(function () {
+              listItems.innerHTML = '';
+              addItem('');
+              showToast('List queued for printing', 'success');
             })
-            .catch(function () {})
-            .finally(function () {
-              submitBtn.textContent   = 'Transmit';
-              submitBtn.style.opacity = '1';
-            });
+            .catch(function (error) { showToast(error.message, 'error'); })
+            .finally(function () { setButtonBusy(submit, false); });
         });
       }
 
-      // ═══════════════════════════════════════════════════
-      // REMINDERS PAGE
-      // ═══════════════════════════════════════════════════
       function initReminders() {
-        var IST_OFFSET = 19800; // UTC+5:30 in seconds
-        var reminders  = [];
-
-        var form        = document.getElementById('reminder-form');
-        var msgInput    = document.getElementById('msg-input');
-        var charCounter = document.getElementById('char-counter');
-        var dateInput   = document.getElementById('date-input');
-        var timeInput   = document.getElementById('time-input');
-        var offsetSel   = document.getElementById('offset-select');
-        var submitBtn   = document.getElementById('submit-btn');
-        var formStatus  = document.getElementById('form-status');
-        var listEl      = document.getElementById('reminders-list');
-        var emptyState  = document.getElementById('empty-state');
+        var IST_OFFSET = 19800;
+        var reminders = [];
+        var form = document.getElementById('reminder-form');
         if (!form) return;
+        var message = document.getElementById('msg-input');
+        var counter = document.getElementById('char-counter');
+        var date = document.getElementById('date-input');
+        var time = document.getElementById('time-input');
+        var offset = document.getElementById('offset-select');
+        var submit = document.getElementById('submit-btn');
+        var status = document.getElementById('form-status');
+        var list = document.getElementById('reminders-list');
 
         function nowISTEpoch() {
           if (espEpoch > 1000000000) return espEpoch;
           return Math.floor(Date.now() / 1000) + IST_OFFSET;
         }
 
-        function toISTDateStr(istEpoch) {
-          return new Date(istEpoch * 1000).toISOString().slice(0, 10);
+        function dateString(epoch) {
+          return new Date(epoch * 1000).toISOString().slice(0, 10);
         }
 
-        function getCurrentISTTimeStr() {
-          var d  = new Date(nowISTEpoch() * 1000);
-          return String(d.getUTCHours()).padStart(2, '0') + ':' +
-                 String(d.getUTCMinutes()).padStart(2, '0');
-        }
-
-        function setDateConstraints() {
+        function setDefaults() {
           var now = nowISTEpoch();
-          dateInput.min = toISTDateStr(now);
-          dateInput.max = toISTDateStr(now + 8 * 24 * 60 * 60);
-          if (!dateInput.value) dateInput.value = toISTDateStr(now);
-          if (!timeInput.value) timeInput.value = getCurrentISTTimeStr();
+          date.min = dateString(now);
+          date.max = dateString(now + 8 * 86400);
+          if (!date.value) date.value = dateString(now);
+          if (!time.value) {
+            var current = new Date(now * 1000);
+            time.value = String(current.getUTCHours()).padStart(2, '0') + ':' +
+              String(current.getUTCMinutes()).padStart(2, '0');
+          }
         }
 
-        function formatEpochIST(epoch) {
-          return new Date(epoch * 1000).toISOString().slice(0, 16).replace('T', ' ');
+        function offsetLabel(value) {
+          if (value === -900) return '15 min before';
+          if (value === -300) return '5 min before';
+          return 'At the time';
         }
 
-        function offsetLabel(offset) {
-          if (offset === -900) return '15 min before';
-          if (offset === -300) return '5 min before';
-          return 'at event time';
+        function formatEpoch(epoch) {
+          var raw = new Date(epoch * 1000).toISOString().slice(0, 16).replace('T', ' · ');
+          return raw;
         }
 
-        function escHtml(str) {
-          return String(str)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
+        function render() {
+          if (!reminders.length) {
+            list.innerHTML = '<p class="empty-state">No reminders scheduled.</p>';
+            return;
+          }
+          list.innerHTML = reminders.slice().sort(function (a, b) {
+            return a.triggerTimestamp - b.triggerTimestamp;
+          }).map(function (item) {
+            return '<article class="reminder-row" data-reminder-id="' + item.id + '">' +
+              '<div class="reminder-row__marker"></div>' +
+              '<div class="reminder-row__content"><h3>' + escapeHtml(item.message) + '</h3>' +
+              '<p>' + escapeHtml(formatEpoch(item.eventTimestamp)) + '</p>' +
+              '<span>' + escapeHtml(offsetLabel(item.reminderOffset)) + '</span></div>' +
+              '<button class="icon-button reminder-delete" type="button" aria-label="Delete reminder">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6"/></svg>' +
+              '</button></article>';
+          }).join('');
 
-        function renderList() {
-          listEl.querySelectorAll('.reminder-card').forEach(function (c) { c.remove(); });
-          if (reminders.length === 0) { emptyState.style.display = ''; return; }
-          emptyState.style.display = 'none';
-
-          reminders
-            .slice()
-            .sort(function (a, b) { return a.triggerTimestamp - b.triggerTimestamp; })
-            .forEach(function (r) {
-              var card = document.createElement('div');
-              card.className = 'reminder-card';
-              card.innerHTML =
-                '<div class="reminder-msg">' + escHtml(r.message) + '</div>' +
-                '<div class="reminder-meta">EVENT: ' + formatEpochIST(r.eventTimestamp) + '</div>' +
-                '<div class="reminder-footer">' +
-                  '<span class="reminder-meta">REMIND AT: ' + formatEpochIST(r.triggerTimestamp) +
-                    ' &nbsp;(' + offsetLabel(r.reminderOffset) + ')</span>' +
-                  '<button class="delete-btn" data-id="' + r.id + '">DELETE</button>' +
-                '</div>';
-              card.querySelector('.delete-btn').addEventListener('click', function () {
-                deleteReminder(r.id, card);
-              });
-              listEl.appendChild(card);
+          list.querySelectorAll('.reminder-delete').forEach(function (button) {
+            button.addEventListener('click', function () {
+              var row = button.closest('.reminder-row');
+              deleteReminder(Number(row.dataset.reminderId), row);
             });
+          });
         }
 
-        function fetchReminders() {
-          fetch('/api/reminders')
-            .then(function (r) { return r.json(); })
-            .then(function (data) { reminders = data.reminders || []; renderList(); })
-            .catch(function () {
-              if (formStatus) formStatus.textContent = 'Failed to load reminders.';
-            });
-        }
-
-        function deleteReminder(id, cardEl) {
-          fetch('/api/reminders?id=' + encodeURIComponent(id), { method: 'DELETE' })
-            .then(function (r) {
-              if (!r.ok) throw new Error('Delete failed');
-              reminders = reminders.filter(function (x) { return x.id !== id; });
-              cardEl.remove();
-              if (reminders.length === 0) emptyState.style.display = '';
+        function loadReminders() {
+          fetch('/api/reminders', { cache: 'no-store' })
+            .then(function (response) {
+              if (!response.ok) throw new Error();
+              return response.json();
+            })
+            .then(function (data) {
+              reminders = data.reminders || [];
+              render();
             })
             .catch(function () {
-              if (formStatus) formStatus.textContent = 'Delete failed.';
+              list.innerHTML = '<p class="empty-state">Reminders are unavailable while the device is offline.</p>';
             });
         }
 
-        msgInput.addEventListener('input', function () {
-          charCounter.textContent = (200 - msgInput.value.length) + ' / 200';
+        function deleteReminder(id, row) {
+          fetch('/api/reminders?id=' + encodeURIComponent(id), { method: 'DELETE' })
+            .then(function (response) {
+              if (!response.ok) throw new Error();
+              reminders = reminders.filter(function (item) { return item.id !== id; });
+              row.remove();
+              render();
+              showToast('Reminder deleted', 'success');
+            })
+            .catch(function () { showToast('Unable to delete reminder', 'error'); });
+        }
+
+        message.addEventListener('input', function () {
+          counter.textContent = message.value.length + ' / 200';
         });
 
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          formStatus.textContent = '';
-
-          var msg    = msgInput.value.trim();
-          var date   = dateInput.value;
-          var time   = timeInput.value;
-          var offset = offsetSel.value;
-
-          if (!msg || !date || !time) {
-            formStatus.textContent = 'All fields required.';
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          status.textContent = '';
+          var text = message.value.trim();
+          if (!text || !date.value || !time.value) {
+            status.textContent = 'Complete all fields.';
             return;
           }
 
-          var isoStr     = date + 'T' + time + ':00Z';
-          var eventEpoch = Math.floor(new Date(isoStr).getTime() / 1000);
-          if (isNaN(eventEpoch)) { formStatus.textContent = 'Invalid date/time.'; return; }
-
-          submitBtn.textContent = 'SCHEDULING...';
-          submitBtn.disabled    = true;
-
+          var eventEpoch = Math.floor(new Date(date.value + 'T' + time.value + ':00Z').getTime() / 1000);
           var params = new URLSearchParams();
-          params.append('message',        msg);
+          params.append('message', text);
           params.append('eventTimestamp', eventEpoch);
-          params.append('offset',         offset);
+          params.append('offset', offset.value);
 
+          setButtonBusy(submit, true, 'Scheduling…');
           fetch('/api/reminders', { method: 'POST', body: params })
-            .then(function (r) {
-              if (!r.ok) return r.json().then(function (d) {
-                throw new Error(d.error || 'Server error');
+            .then(function (response) {
+              if (!response.ok) return response.json().then(function (data) {
+                throw new Error(data.error || 'Unable to schedule reminder');
               });
-              return r.json();
+              return response.json();
             })
             .then(function (created) {
               reminders.push(created);
-              renderList();
+              render();
               form.reset();
-              charCounter.textContent = '200 / 200';
-              setDateConstraints();
-              formStatus.textContent = 'Scheduled!';
-              setTimeout(function () { formStatus.textContent = ''; }, 2000);
+              counter.textContent = '0 / 200';
+              setDefaults();
+              showToast('Reminder scheduled', 'success');
             })
-            .catch(function (err) {
-              formStatus.textContent = err.message || 'Failed to schedule.';
+            .catch(function (error) {
+              status.textContent = error.message;
             })
-            .finally(function () {
-              submitBtn.textContent = 'Schedule';
-              submitBtn.disabled    = false;
-            });
+            .finally(function () { setButtonBusy(submit, false); });
         });
 
-        // Boot
-        setDateConstraints();
-        fetchReminders();
+        setDefaults();
+        loadReminders();
       }
 
-      // ═══════════════════════════════════════════════════
-      // SERVICE WORKER REGISTRATION
-      // ═══════════════════════════════════════════════════
+      function initSettings() {
+        var before = document.getElementById('advance-before');
+        var after = document.getElementById('advance-after');
+        var save = document.getElementById('save-btn');
+        if (!before || !after || !save) return;
+        var status = document.getElementById('settings-status');
+        var localUrl = document.getElementById('local-url');
+        var localIp = document.getElementById('local-ip');
+        var command = document.getElementById('tailscale-command');
+        var copy = document.getElementById('copy-tailscale-btn');
+
+        document.querySelectorAll('[data-theme-choice]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var theme = button.dataset.themeChoice;
+            localStorage.setItem('theme', theme);
+            applyTheme(theme);
+          });
+        });
+        applyTheme(document.documentElement.dataset.theme || 'light');
+
+        fetch('/api/settings', { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error();
+            return response.json();
+          })
+          .then(function (data) {
+            if (data.paperAdvanceBefore) before.value = data.paperAdvanceBefore;
+            if (data.paperAdvanceAfter) after.value = data.paperAdvanceAfter;
+            if (data.localUrl) {
+              localUrl.textContent = data.localUrl;
+              localUrl.href = data.localUrl;
+            }
+            if (data.localIp) localIp.textContent = data.localIp;
+            if (data.tailscaleCommand) command.textContent = data.tailscaleCommand;
+          })
+          .catch(function () {
+            status.textContent = 'Device settings are unavailable while offline.';
+          });
+
+        save.addEventListener('click', function () {
+          var params = new URLSearchParams();
+          params.append('paperAdvanceBefore', before.value);
+          params.append('paperAdvanceAfter', after.value);
+          setButtonBusy(save, true, 'Saving…');
+          fetch('/api/settings', { method: 'POST', body: params })
+            .then(function (response) {
+              if (!response.ok) throw new Error();
+              status.textContent = '';
+              showToast('Settings saved', 'success');
+            })
+            .catch(function () {
+              status.textContent = 'Unable to save settings.';
+            })
+            .finally(function () { setButtonBusy(save, false); });
+        });
+
+        copy.addEventListener('click', function () {
+          var value = command.textContent || '';
+          if (!value || value === 'Loading…') return;
+          navigator.clipboard.writeText(value)
+            .then(function () { showToast('Command copied', 'success'); })
+            .catch(function () { showToast('Unable to copy command', 'error'); });
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('/sw.js').catch(function () {});

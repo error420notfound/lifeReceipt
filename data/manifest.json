@@ -1,12 +1,12 @@
 {
-  "name": "Sys.Receipt",
-  "short_name": "Receipt",
-  "description": "Hardware task tracker. No cloud. Just signal and paper.",
+  "name": "LifeReceipt",
+  "short_name": "LifeReceipt",
+  "description": "Send notes, lists, and reminders directly to your local thermal printer.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#030303",
-  "background_color": "#030303",
+  "theme_color": "#f6f7f2",
+  "background_color": "#f6f7f2",
   "icons": [
     {
       "src": "/icon.svg",

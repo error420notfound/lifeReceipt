@@ -2,19 +2,55 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="SYS.RECEIPT" page="index">
-  <form id="receipt-form">
+<Layout title="LifeReceipt" page="index">
+  <section class="page-intro">
+    <h1>Print a thought</h1>
+    <p>Send a note directly to paper.</p>
+  </section>
+
+  <form id="receipt-form" class="composer-panel">
+    <label class="sr-only" for="msg-input">Receipt message</label>
     <textarea
       id="msg-input"
       name="message"
       maxlength="200"
-      rows="5"
-      placeholder="Enter transmission..."
+      rows="7"
+      placeholder="What should the receipt remember?"
       required
     ></textarea>
-    <div class="meta-bar">
-      <span id="char-counter">200 / 200</span>
-      <button type="submit" id="submit-btn" class="submit-btn">Transmit</button>
-    </div>
+    <span id="char-counter" class="character-count">0 / 200</span>
+    <button type="submit" id="submit-btn" class="primary-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 14h12v8H6zM18 12h.01"></path>
+      </svg>
+      <span>Print receipt</span>
+    </button>
   </form>
+
+  <section class="latest-section" aria-labelledby="latest-heading">
+    <div class="section-heading-row">
+      <div>
+        <span class="section-heading-dot"></span>
+        <h2 id="latest-heading">Latest print</h2>
+      </div>
+      <button id="open-history" class="text-button" type="button">View recent</button>
+    </div>
+    <div id="latest-print" class="latest-print">
+      <div class="skeleton-card" aria-label="Loading print history"></div>
+    </div>
+  </section>
+
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="history-title">Recent prints</h2>
+        <p id="history-count">Last 24 hours</p>
+      </div>
+      <button id="close-history" class="icon-button" type="button" aria-label="Close print history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </dialog>
 </Layout>

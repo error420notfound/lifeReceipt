@@ -2,84 +2,83 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="SYS.RECEIPT — Settings" page="settings">
-  <div class="form-block">
-    <p class="section-label">PAPER ADVANCE</p>
+<Layout title="LifeReceipt — Settings" page="settings">
+  <section class="page-intro">
+    <h1>Settings</h1>
+    <p>Connection and printer preferences.</p>
+  </section>
 
-    <div class="field-row">
+  <section class="settings-section" aria-labelledby="appearance-heading">
+    <div class="settings-section__heading">
+      <span>01</span>
+      <h2 id="appearance-heading">Appearance</h2>
+    </div>
+    <div class="segmented-control" aria-label="Theme">
+      <button type="button" data-theme-choice="light" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        Light
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>
+        Dark
+      </button>
+    </div>
+  </section>
+
+  <section class="settings-section" aria-labelledby="access-heading">
+    <div class="settings-section__heading">
+      <span>02</span>
+      <h2 id="access-heading">Local access</h2>
+    </div>
+
+    <dl class="access-list">
+      <div>
+        <dt>Local URL</dt>
+        <dd><a id="local-url" href="http://lifereceipt.local">http://lifereceipt.local</a></dd>
+      </div>
+      <div>
+        <dt>Local IP</dt>
+        <dd><code id="local-ip">Loading…</code></dd>
+      </div>
+    </dl>
+
+    <p class="settings-help">Use the command below to advertise this network through Tailscale.</p>
+    <div class="command-field">
+      <code id="tailscale-command">Loading…</code>
+      <button type="button" id="copy-tailscale-btn" class="text-button">Copy</button>
+    </div>
+  </section>
+
+  <section class="settings-section" aria-labelledby="paper-heading">
+    <div class="settings-section__heading">
+      <span>03</span>
+      <h2 id="paper-heading">Paper advance</h2>
+    </div>
+
+    <div class="field-grid">
       <div class="field-group">
-        <label>BEFORE PRINT</label>
+        <label for="advance-before">Before print</label>
         <select id="advance-before">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
+          <option value="1">1 line</option>
+          <option value="2">2 lines</option>
+          <option value="3">3 lines</option>
+          <option value="4">4 lines</option>
+          <option value="5">5 lines</option>
         </select>
       </div>
       <div class="field-group">
-        <label>AFTER PRINT</label>
+        <label for="advance-after">After print</label>
         <select id="advance-after">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
+          <option value="1">1 line</option>
+          <option value="2">2 lines</option>
+          <option value="3">3 lines</option>
+          <option value="4">4 lines</option>
+          <option value="5">5 lines</option>
         </select>
       </div>
     </div>
+  </section>
 
-    <div class="meta-bar" style="margin-top: 1.5rem;">
-      <span id="settings-status"></span>
-      <button id="save-btn" class="submit-btn">Save</button>
-    </div>
-  </div>
+  <p id="settings-status" class="form-status" role="status"></p>
+  <button id="save-btn" class="primary-button">Save settings</button>
 </Layout>
-
-<script>
-  const advanceBefore = document.getElementById('advance-before');
-  const advanceAfter = document.getElementById('advance-after');
-  const saveBtn = document.getElementById('save-btn');
-  const statusEl = document.getElementById('settings-status');
-
-  // Load settings on page init
-  function loadSettings() {
-    fetch('/api/settings')
-      .then(r => r.json())
-      .then(data => {
-        if (data.paperAdvanceBefore) advanceBefore.value = data.paperAdvanceBefore;
-        if (data.paperAdvanceAfter) advanceAfter.value = data.paperAdvanceAfter;
-      })
-      .catch(err => console.error('Failed to load settings:', err));
-  }
-
-  // Save settings on button click
-  function saveSettings() {
-    const params = new URLSearchParams();
-    params.append('paperAdvanceBefore', advanceBefore.value);
-    params.append('paperAdvanceAfter', advanceAfter.value);
-
-    saveBtn.textContent = 'SAVING...';
-    saveBtn.disabled = true;
-
-    fetch('/api/settings', { method: 'POST', body: params })
-      .then(r => {
-        if (!r.ok) throw new Error('Failed to save');
-        statusEl.textContent = 'Settings saved!';
-        saveBtn.textContent = 'Save';
-        saveBtn.disabled = false;
-        setTimeout(() => { statusEl.textContent = ''; }, 2000);
-      })
-      .catch(err => {
-        statusEl.textContent = 'Error saving settings';
-        saveBtn.textContent = 'Save';
-        saveBtn.disabled = false;
-        console.error(err);
-      });
-  }
-
-  saveBtn.addEventListener('click', saveSettings);
-
-  // Load on init
-  loadSettings();
-</script>
